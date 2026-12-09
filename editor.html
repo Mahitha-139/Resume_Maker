@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCV - Resume Editor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/editor.css') }}">
+</head>
+
+<body>
+
+<header class="editor-header">
+    <a href="/" class="logo">SmartCV</a>
+    <a href="/" class="back-link">Back to Home</a>
+</header>
+
+<main class="editor-container">
+
+    <!-- LEFT SIDE: RESUME FORM -->
+    <section class="form-section">
+        <h1>Create Your Resume</h1>
+        <button type="button" id="downloadPDF" class="download-button">
+    Download Resume as PDF
+</button>
+
+<p id="downloadMessage"></p>
+        <p class="subtitle">
+            Enter your details. Your resume preview updates automatically.
+        </p>
+
+        <!-- PERSONAL INFORMATION -->
+        <div class="form-card">
+            <h2>Personal Information</h2>
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name">
+
+            <label for="jobTitle">Professional Title</label>
+            <input type="text" id="jobTitle" placeholder="Example: Software Developer">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="example@gmail.com">
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number">
+
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="City, State">
+
+            <label for="summary">Professional Summary</label>
+            <textarea id="summary" rows="5"
+                placeholder="Write a short introduction about yourself..."></textarea>
+                <div class="customization-panel" data-customize="summary"></div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="form-card">
+            <h2>Education</h2>
+            <div id="educationFields"></div>
+            <button type="button" class="add-button"
+                    data-add="education">+ Add Education</button>
+            <div class="customization-panel" data-customize="education"></div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="form-card">
+            <h2>Skills</h2>
+            <div id="skillsFields"></div>
+            <button type="button" class="add-button"
+                    data-add="skills">+ Add Skill</button>
+            <div class="customization-panel" data-customize="skills"></div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="form-card">
+            <h2>Projects</h2>
+            <div id="projectsFields"></div>
+            <button type="button" class="add-button"
+                    data-add="projects">+ Add Project</button>
+            <div class="customization-panel" data-customize="projects"></div>
+        </div>
+
+        <!-- WORK EXPERIENCE -->
+        <div class="form-card">
+            <h2>Work Experience</h2>
+            <div id="experienceFields"></div>
+            <button type="button" class="add-button"
+                    data-add="experience">+ Add Experience</button>
+            <div class="customization-panel" data-customize="experience"></div>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE: LIVE PREVIEW -->
+    <section class="preview-section">
+
+        <div class="preview-heading">
+            <h2>Live Preview</h2>
+            <span class="live-status">Live</span>
+        </div>
+
+        <div class="resume-paper">
+
+            <div class="resume-top">
+                <h1 id="previewName">Your Name</h1>
+
+                <h3 id="previewJobTitle">Your Professional Title</h3>
+
+                <p class="contact-info">
+                    <span id="previewEmail">your@email.com</span>
+                    <span id="previewPhone">Phone Number</span>
+                    <span id="previewLocation">Your Location</span>
+                </p>
+            </div>
+
+            <div class="resume-content">
+
+                <section class="resume-section" id="section-summary">
+                    <h2>Professional Summary</h2>
+                    <p id="previewSummary">
+                        Your professional summary will appear here.
+                    </p>
+                </section>
+
+                <section class="resume-section" id="section-education">
+                    <h2>Education</h2>
+                    <div id="previewEducation"></div>
+                </section>
+
+                <section class="resume-section" id="section-skills">
+                    <h2>Skills</h2>
+                    <div id="previewSkills"></div>
+                </section>
+
+                <section class="resume-section" id="section-projects">
+                    <h2>Projects</h2>
+                    <div id="previewProjects"></div>
+                </section>
+
+                <section class="resume-section" id="section-experience">
+                    <h2>Work Experience</h2>
+                    <div id="previewExperience"></div>
+                </section>
+
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+
+</body>
+</html>

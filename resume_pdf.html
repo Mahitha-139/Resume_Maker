@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCV Resume</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #3157d5;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .header h3 {
+            color: #3157d5;
+            font-weight: normal;
+            margin: 5px 0;
+        }
+
+        .contact {
+            color: #555;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .section {
+            margin-top: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .section h2 {
+            color: #3157d5;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .entry {
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .entry strong {
+            display: block;
+        }
+
+        .skills-list {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>{{ data.personal.name or "Your Name" }}</h1>
+
+        <h3>{{ data.personal.job_title or "Your Professional Title" }}</h3>
+
+        <div class="contact">
+            {{ data.personal.email }}
+            {% if data.personal.phone %} | {{ data.personal.phone }}{% endif %}
+            {% if data.personal.location %} | {{ data.personal.location }}{% endif %}
+        </div>
+    </header>
+
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <section class="section"
+             style="{{ styles.summary.section_style }}">
+
+        <h2 style="{{ styles.summary.heading_style }}">
+            Professional Summary
+        </h2>
+
+        <div style="{{ styles.summary.body_style }}">
+            {{ data.summary or " " }}
+        </div>
+    </section>
+
+
+    <!-- EDUCATION -->
+    <section class="section"
+             style="{{ styles.education.section_style }}">
+
+        <h2 style="{{ styles.education.heading_style }}">
+            Education
+        </h2>
+
+        {% for item in data.education %}
+            {% if item.degree or item.institution or item.year %}
+                <div class="entry" style="{{ styles.education.body_style }}">
+                    {% if item.degree %}
+                        <strong>{{ item.degree }}</strong>
+                    {% endif %}
+
+                    {% if item.institution or item.year %}
+                        {{ item.institution }}
+                        {% if item.institution and item.year %} | {% endif %}
+                        {{ item.year }}
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </section>
+
+
+    <!-- SKILLS -->
+    <section class="section"
+             style="{{ styles.skills.section_style }}">
+
+        <h2 style="{{ styles.skills.heading_style }}">
+            Skills
+        </h2>
+
+        <ul class="skills-list" style="{{ styles.skills.body_style }}">
+            {% for item in data.skills %}
+                {% if item.skill %}
+                    <li>{{ item.skill }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section class="section"
+             style="{{ styles.projects.section_style }}">
+
+        <h2 style="{{ styles.projects.heading_style }}">
+            Projects
+        </h2>
+
+        {% for item in data.projects %}
+            {% if item.title or item.description %}
+                <div class="entry" style="{{ styles.projects.body_style }}">
+                    {% if item.title %}
+                        <strong>{{ item.title }}</strong>
+                    {% endif %}
+
+                    {% if item.description %}
+                        {{ item.description }}
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </section>
+
+
+    <!-- WORK EXPERIENCE -->
+    <section class="section"
+             style="{{ styles.experience.section_style }}">
+
+        <h2 style="{{ styles.experience.heading_style }}">
+            Work Experience
+        </h2>
+
+        {% for item in data.experience %}
+            {% if item.role or item.company or item.duration or item.description %}
+                <div class="entry" style="{{ styles.experience.body_style }}">
+                    {% if item.role %}
+                        <strong>{{ item.role }}</strong>
+                    {% endif %}
+
+                    {% if item.company or item.duration %}
+                        {{ item.company }}
+                        {% if item.company and item.duration %} | {% endif %}
+                        {{ item.duration }}
+                    {% endif %}
+
+                    {% if item.description %}
+                        {{ item.description }}
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </section>
+
+</body>
+</html>
